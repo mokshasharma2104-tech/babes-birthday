@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Babes 💜</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <!-- WELCOME SCREEN -->
+  <section class="screen active" id="welcomeScreen">
+    <div class="welcome-card">
+      <div class="big-heart">💜</div>
+      <p class="eyebrow">A little something made with love</p>
+      <h1>Hey, Babes!</h1>
+      <h2>Someone has a surprise for you...</h2>
+      <p class="welcome-text">
+        A tiny website, a million feelings, and one very special person.
+      </p>
+      <button onclick="showScreen('lockScreen')">Open your surprise 💌</button>
+    </div>
+  </section>
+
+  <!-- PASSWORD SCREEN -->
+  <section class="screen" id="lockScreen">
+    <div class="content-card">
+      <div class="emoji-large">🔐</div>
+      <h1>Only Babes Allowed!</h1>
+      <p>Enter the special date to unlock your surprise.</p>
+      <p class="hint">Hint: Your birthday, in DDMM format 😉</p>
+      <input id="passwordInput" type="password" maxlength="4"
+             placeholder="Enter password" inputmode="numeric">
+      <button onclick="unlockWebsite()">Unlock my heart 💜</button>
+      <p id="passwordMessage" class="message"></p>
+    </div>
+  </section>
+
+  <!-- HOME SCREEN -->
+  <section class="screen" id="homeScreen">
+    <div class="home-container">
+      <p class="eyebrow">Made especially for you</p>
+      <h1>Happy Birthday, Babes! 🎂</h1>
+      <p class="subtitle">
+        Welcome to our little universe. A place where you're loved,
+        celebrated and occasionally roasted. 😂
+      </p>
+
+      <div class="countdown-card">
+        <p class="countdown-heading">Counting down to your special day 💜</p>
+        <div id="countdown" class="countdown">
+          <div><strong id="days">00</strong><span>Days</span></div>
+          <div><strong id="hours">00</strong><span>Hours</span></div>
+          <div><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+        <p id="countdownMessage"></p>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card" onclick="showScreen('treasureScreen')">
+          <span>🗺️</span>
+          <strong>Secret Treasure Hunt</strong>
+          <small>Find the hidden love notes</small>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('universeScreen')">
+          <span>🌌</span>
+          <strong>Our Universe</strong>
+          <small>Reasons why I love you</small>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('timelineScreen')">
+          <span>💌</span>
+          <strong>Our Love Story</strong>
+          <small>Open our memories one by one</small>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('hugScreen')">
+          <span>🤗</span>
+          <strong>Sending You Love</strong>
+          <small>Hugs, kisses and cuddles</small>
+        </button>
+
+        <button class="menu-card" onclick="showScreen('cakeScreen')">
+          <span>🎂</span>
+          <strong>Birthday Finale</strong>
+          <small>Your special birthday cake</small>
+        </button>
+      </div>
+
+      <div class="music-card">
+        <p>Our little background melody 🎶</p>
+        <button id="musicButton" onclick="toggleMusic()">▶ Play our song</button>
+        <audio id="ourSong" loop>
+          <source src="music/our-song.mp3" type="audio/mpeg">
+        </audio>
+        <small>Optional: Add our-song.mp3 inside the music folder.</small>
+      </div>
+
+      <p class="home-footer">Made with an unreasonable amount of love. 💜</p>
+    </div>
+  </section>
+
+  <!-- TREASURE HUNT -->
+  <section class="screen" id="treasureScreen">
+    <div class="content-card wide-card">
+      <button class="back-button" onclick="showScreen('homeScreen')">← Back home</button>
+      <div class="emoji-large">🗺️</div>
+      <p class="eyebrow">A little adventure</p>
+      <h1>The Secret Treasure Hunt</h1>
+      <p>Five clues. Five little secrets. One very lucky boy. 😘</p>
+
+      <div class="progress-track">
+        <div id="treasureProgress"></div>
+      </div>
+      <p id="clueCounter">Clue 1 of 5</p>
+
+      <div class="clue-box">
+        <h2 id="clueTitle">Your first clue</h2>
+        <p id="clueText"></p>
+        <input id="clueInput" type="text" placeholder="Type your answer here...">
+        <button id="checkClueButton" onclick="checkClue()">Unlock clue 💌</button>
+        <p id="clueMessage" class="message"></p>
+      </div>
+
+      <div id="treasureComplete" class="hidden">
+        <div class="emoji-large">🏆</div>
+        <h2>You found the treasure!</h2>
+        <p>Your prize is unlimited love, unlimited kisses and a lifetime subscription to my drama. 😂❤️</p>
+        <button onclick="showScreen('homeScreen')">Back to our universe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUR UNIVERSE -->
+  <section class="screen" id="universeScreen">
+    <div class="content-card wide-card">
+      <button class="back-button" onclick="showScreen('homeScreen')">← Back home</button>
+      <div class="emoji-large">🌌</div>
+      <h1>Our Little Universe</h1>
+      <p>Tap each star to discover one reason why I love you.</p>
+
+      <div class="star-grid">
+        <button class="star" onclick="revealReason(0)">⭐<span>01</span></button>
+        <button class="star" onclick="revealReason(1)">✨<span>02</span></button>
+        <button class="star" onclick="revealReason(2)">🌟<span>03</span></button>
+        <button class="star" onclick="revealReason(3)">💫<span>04</span></button>
+        <button class="star" onclick="revealReason(4)">⭐<span>05</span></button>
+        <button class="star" onclick="revealReason(5)">✨<span>06</span></button>
+        <button class="star" onclick="revealReason(6)">🌟<span>07</span></button>
+        <button class="star" onclick="revealReason(7)">💫<span>08</span></button>
+      </div>
+
+      <div id="reasonBox" class="reason-box">
+        <p>Choose a star, my love. 💜</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLICK-TO-OPEN RELATIONSHIP TIMELINE -->
+  <section class="screen" id="timelineScreen">
+    <div class="content-card wide-card">
+      <button class="back-button" onclick="showScreen('homeScreen')">← Back home</button>
+      <div class="emoji-large">💌</div>
+      <p class="eyebrow">Our memories, one by one</p>
+      <h1>Our Little Love Story</h1>
+      <p>Every little moment brought me closer to you.</p>
+      <p class="timeline-instruction">Tap each memory box to open your chapter. 💜</p>
+
+      <div class="timeline">
+
+        <div class="memory-box">
+          <button class="memory-toggle" onclick="openMemory(0)" aria-expanded="false">
+            <span>💬 August 2020 — The First Hello</span>
+            <span class="memory-arrow">＋</span>
+          </button>
+          <div class="memory-content">
+            <p>It all started with an online conversation. And guess who sent the first message? ME! 🙋‍♀️</p>
+            <p>Imagine if I hadn't texted you. You would have missed out on the love of your life. You're welcome, Babes! 😂</p>
+          </div>
+        </div>
+
+        <div class="memory-box">
+          <button class="memory-toggle" onclick="openMemory(1)" aria-expanded="false">
+            <span>🦋 The Early Days — Someone Got Attached First</span>
+            <span class="memory-arrow">＋</span>
+          </button>
+          <div class="memory-content">
+            <p>Babes got attached first! Don't even try to deny it. I know your little heart had already made its decision. 😂❤️</p>
+            <p>Our conversations slowly became something I looked forward to every day.</p>
+          </div>
+        </div>
+
+        <div class="memory-box">
+          <button class="memory-toggle" onclick="openMemory(2)" aria-expanded="false">
+            <span>🌷 July 2021 — Our First Meeting</span>
+            <span class="memory-arrow">＋</span>
+          </button>
+          <div class="memory-content">
+            <p>After months of chatting online, we finally met in person! A whole new chapter of our story began. 🥹</p>
+            <p>And guess who was nervous? BABES! 😂🙈 Someone who could chat online suddenly had to act cool in real life.</p>
+            <p>Who said hello first? Obviously, ME AGAIN! Someone had to break the ice. 😂</p>
+            <p>And the funniest part? Babes was pretending to be totally normal when he saw me. Acting all cool outside, but I bet there were a thousand butterflies inside. 🦋</p>
+            <p>Nice try, Babes. Your secret nervousness was never going to escape me! 😘</p>
+            <p><strong>P.S. Your first-meeting acting skills deserve an award. 😂</strong></p>
+          </div>
+        </div>
+
+        <div class="memory-box">
+          <button class="memory-toggle" onclick="openMemory(3)" aria-expanded="false">
+            <span>💌 December 2021 — The Confession</span>
+            <span class="memory-arrow">＋</span>
+          </button>
+          <div class="memory-content">
+            <p>And guess who finally gathered the courage to confess her feelings? ME! 🙈</p>
+            <p>After all those conversations, those smiles and all those feelings, I just couldn't keep them to myself anymore.</p>
+            <p>And then Babes had to tease me before giving me an answer. Because why make things easy when you can make your girl blush? 😂</p>
+          </div>
+        </div>
+
+        <div class="memory-box">
+          <button class="memory-toggle" onclick="openMemory(4)" aria-expanded="false">
+            <span>❤️ Our Special Moment — I Love You Too</span>
+            <span class="memory-arrow">＋</span>
+          </button>
+          <div class="memory-content">
+            <p>After all that teasing, Babes finally said it too: "I love you." ❤️</p>
+            <p>Three little words, but a whole universe of happiness for me.</p>
+            <p>From a random online conversation in August 2020 to finding something beautiful in each other.</p>
+            <p>Forever glad I sent that first message. You're stuck with me now, Babes! 😂😘</p>
+          </div>
+        </div>
+
+        <div class="memory-box">
+          <button class="memory-toggle" onclick="openMemory(5)" aria-expanded="false">
+            <span>♾️ The Story Continues — Us, Always</span>
+            <span class="memory-arrow">＋</span>
+          </button>
+          <div class="memory-content">
+            <p>This isn't the end of our story. It's just another birthday, another memory, another reason to love you even more.</p>
+            <p>Here's to all the silly fights, endless teasing, random laughter and beautiful moments still waiting for us.</p>
+            <p>Happy Birthday, my Babes. I choose you, today and every day. ❤️</p>
+            <h3>Forever and always. 💜</h3>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- VIRTUAL HUG AND KISS -->
+  <section class="screen" id="hugScreen">
+    <div class="content-card">
+      <button class="back-button" onclick="showScreen('homeScreen')">← Back home</button>
+      <div class="emoji-large">🤗</div>
+      <h1>Come Here, Babes!</h1>
+      <p>You can't escape birthday cuddles. Not today. 😂</p>
+
+      <div id="hugAnimation" class="hug-animation">🧸💜</div>
+      <p id="hugMessage">Choose your dose of affection.</p>
+
+      <div class="button-row">
+        <button onclick="sendHug()">Send a hug 🤗</button>
+        <button onclick="sendKiss()">Send a kiss 😘</button>
+      </div>
+      <button class="secondary-button" onclick="sendExtraLove()">Extra love please 💗</button>
+    </div>
+  </section>
+
+  <!-- BIRTHDAY CAKE FINALE -->
+  <section class="screen" id="cakeScreen">
+    <div class="content-card wide-card">
+      <button class="back-button" onclick="showScreen('homeScreen')">← Back home</button>
+      <p class="eyebrow">The grand finale</p>
+      <h1>Make a Birthday Wish, Babes! 🎂</h1>
+      <p>Three candles. One birthday boy. A lifetime of love.</p>
+
+      <div class="cake-area">
+        <div class="candles">
+          <button class="candle" id="candle1" onclick="blowCandle(1)" aria-label="Blow out candle one">
+            <span class="flame">🔥</span>
+            <span class="candle-stick"></span>
+          </button>
+          <button class="candle" id="candle2" onclick="blowCandle(2)" aria-label="Blow out candle two">
+            <span class="flame">🔥</span>
+            <span class="candle-stick"></span>
+          </button>
+          <button class="candle" id="candle3" onclick="blowCandle(3)" aria-label="Blow out candle three">
+            <span class="flame">🔥</span>
+            <span class="candle-stick"></span>
+          </button>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-middle"></div>
+        <div class="cake-bottom"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <p id="cakeMessage">Tap all three candles to blow them out! 🕯️</p>
+      <button id="wishButton" class="hidden" onclick="makeWish()">Make your birthday wish ✨</button>
+
+      <div id="finalMessage" class="hidden final-message">
+        <div class="emoji-large">🎉💜🎉</div>
+        <h2>Happy Birthday, My Babes!</h2>
+        <p>
+          I wish you all the happiness, success, peace and love in the world.
+          May every dream of yours come true.
+        </p>
+        <p>
+          Thank you for being my favourite person, my biggest smile
+          and my cutest headache. 😂
+        </p>
+        <h2>I love you endlessly. ❤️</h2>
+        <p>Forever yours. 💌</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Made with 💜 for Babes | 24 January</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
